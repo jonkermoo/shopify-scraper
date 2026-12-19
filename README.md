@@ -1,4 +1,4 @@
-![Shopify Scraper: $0.30 per 1,000 products, 100 products in 1.2 seconds, reads 7 well-known stores that block basic scrapers](https://raw.githubusercontent.com/jonkermoo/shopify-scraper/main/assets/readme/hero.png?v=2)
+![Shopify Scraper: $0.50 per 1,000 products, 100 products in 1.2 seconds, reads 7 well-known stores that block basic scrapers](https://raw.githubusercontent.com/jonkermoo/shopify-scraper/main/assets/readme/hero.png?v=3)
 
 **[Try it free on Apify](https://apify.com/datacrush/shopify-store-scraper)**
 
@@ -12,11 +12,39 @@ It turns public Shopify stores into a spreadsheet. Paste a store link and get it
 - **One row per product, or one row per size and color,** ready for a price list.
 - **Stock counts at no extra charge,** where the store allows it.
 
-No login, no code and no Shopify account needed.
+No code and no Shopify account needed. Sign in to Apify to run it.
+
+## Use it from code
+
+Node (`npm install apify-client`):
+
+```js
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const run = await client.actor('datacrush/shopify-store-scraper').call({
+  storeUrls: ['www.allbirds.com'],
+  keywords: ['slip on'],
+  maxResults: 3,
+});
+
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+Or one HTTP request:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/datacrush~shopify-store-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"storeUrls": ["www.allbirds.com"], "keywords": ["slip on"], "maxResults": 3}'
+```
 
 ## What data can you get from a Shopify store?
 
-![Table of real output rows with title, price, compare-at price, sale flag, variant count and total stock](https://raw.githubusercontent.com/jonkermoo/shopify-scraper/main/assets/readme/output.png?v=2)
+![Table of real output rows with title, price, compare-at price, sale flag, variant count and total stock](https://raw.githubusercontent.com/jonkermoo/shopify-scraper/main/assets/readme/output.png?v=3)
 
 | Group | Fields |
 |---|---|
@@ -77,19 +105,9 @@ No login, no code and no Shopify account needed.
 3. Click **Start**.
 4. Download the results, or send them to Google Sheets, Make, Zapier, n8n or your own app.
 
-## How much does it cost to scrape Shopify?
+## Pricing
 
-**$0.30 per 1,000 rows**, with no start fee. A row is one product, or one size or color if you choose that layout.
-
-| You scrape | You pay |
-|---|---|
-| 100 rows | $0.03 |
-| 1,000 rows | $0.30 |
-| 10,000 rows | $3.00 |
-
-**You don't pay for failed crawls.** If a link fails, it costs nothing. If a run stops partway, you pay only for the rows already saved.
-
-Apify's free plan includes $5 of usage a month, enough for **about 16,000 rows**. The run stops at the **Maximum rows** you set, so it can't cost more than you planned.
+You pay per saved row, with no start fee, and failed links are free. See [current rates on Apify](https://apify.com/datacrush/shopify-store-scraper/pricing).
 
 ## Settings
 
@@ -108,13 +126,13 @@ Apify's free plan includes $5 of usage a month, enough for **about 16,000 rows**
 
 Often, yes. Some big brands refuse standard access, so a basic scraper comes back empty. This one read 7 such stores in our test. When a store can't be read, the run says why and you pay nothing for it.
 
-![Grid of 51 tested stores: 40 open to basic scrapers, 7 blocked but read by this scraper, 4 not read](https://raw.githubusercontent.com/jonkermoo/shopify-scraper/main/assets/readme/coverage.png?v=2)
+![Grid of 51 tested stores: 40 open to basic scrapers, 7 blocked but read by this scraper, 4 not read](https://raw.githubusercontent.com/jonkermoo/shopify-scraper/main/assets/readme/coverage.png?v=3)
 
 ## How does it compare with other Shopify scrapers?
 
 | | **This scraper** | Others we tested |
 |---|---|---|
-| Cost of 1,000 products | **$0.30** | Up to $1.00 |
+| Cost of 1,000 products | **$0.50** | Up to $1.00 |
 | Fee to start a run | **None** | Yes |
 | Typical time, 100 products | **1.2 s** | Up to 12 s |
 | Stock counts | **Included** | Often an extra charge |
