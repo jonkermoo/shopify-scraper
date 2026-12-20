@@ -111,16 +111,16 @@ You pay per saved row, with no start fee, and failed links are free. See [curren
 
 ## Settings
 
-| Setting | What it does |
-|---|---|
-| **Store URLs** | Stores, collections or products. Custom domains work. |
-| **Keywords** | Keeps only products that match at least one keyword. All words of that keyword must appear in the title, brand, type or tags. |
-| **Maximum rows** | The most rows the run saves, across all links. |
-| **Row layout** | One row per product, or one row per size or color. |
-| **Stock counts** | Adds units in stock per variant and per product. |
-| **Include variants** | Keeps size and color details inside product rows. |
-| **Extra product details** | Adds barcodes, videos and subscription plans. Slower. |
-| **Proxy** | Off by default. Turn it on for stock counts on stores that hide stock. |
+| Setting | Field | Default | What it does |
+|---|---|---|---|
+| **Store URLs** | `storeUrls` | required | Stores, collections or products. Custom domains work. |
+| **Keywords** | `keywords` | `[]` | Keeps only products that match at least one keyword. All words of that keyword must appear in the title, brand, type or tags. |
+| **Maximum rows** | `maxResults` | `100` | The most rows the run saves, across all links. |
+| **Row layout** | `outputFormat` | `"product"` | `"product"` for one row per product, `"variant"` for one row per size or color. |
+| **Stock counts** | `stockCounts` | `false` | Adds units in stock per variant and per product. |
+| **Include variants** | `includeVariants` | `true` | Keeps size and color details inside product rows. |
+| **Extra product details** | `enrich` | `false` | Adds barcodes, videos and subscription plans. Slower. |
+| **Proxy** | `proxyConfiguration` | off | Off by default. Turn it on for stock counts on stores that hide stock. |
 
 ## Does it work on stores that block scrapers?
 
